@@ -1,5 +1,7 @@
 # Welcome to the r18-tf-lite wiki!
 
+![IoT Main Image](https://github.com/SRUK-IoT-Meetup/assets/blob/master/images/iot-main.png)
+
 This WiKi is to help document and explain setup and testing of [TensorFlow](https://www.tensorflow.org/lite) Lite on the Samsung R18 Board. It holds info on how to setup, use, test, control and build software components related to the R18 board and TensorFlow Lite.
 
 ## Basic Steps That Are Explained
