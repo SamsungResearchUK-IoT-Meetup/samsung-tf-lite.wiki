@@ -32,7 +32,7 @@ File name:
 /> wget https://releases.linaro.org/components/toolchain/binaries/6.2-2016.11/arm-linux-gnueabi/gcc-linaro-6.2.1-2016.11-x86_64_arm-linux-gnueabi.tar.xz
 `
 
-### Step 2 -Install the linaro cross compiler
+### Step 2 - Install the linaro cross compiler
 Unpack the downloaded file:
 
 `bash
