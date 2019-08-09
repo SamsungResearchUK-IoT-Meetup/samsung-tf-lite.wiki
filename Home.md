@@ -2,10 +2,10 @@
 
 ![IoT Main Image](https://github.com/SRUK-IoT-Meetup/assets/blob/master/images/iot-main.png)
 
-This WiKi is to help document and explain setup and testing of [TensorFlow](https://www.tensorflow.org/lite) Lite on the Samsung R18 Board. It holds info on how to setup, use, test, control and build software components related to the R18 board and TensorFlow Lite.
+This WiKi is to help document and explain setup and testing of [TensorFlow](https://www.tensorflow.org/lite) Lite on the Samsung Board. It holds info on how to setup, use, test, control and build software components related to the Samsung board and TensorFlow Lite.
 
 ## Basic Steps That Are Explained
-* Connecting to the R18
+* Connecting to the Samsung Board
 * Setup f WiFi on the Samsung Board
 * Binaries used for cross compiling
 * How to cross compile
