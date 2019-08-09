@@ -24,7 +24,7 @@ This WiKi is to help document and explain setup and testing of [TensorFlow](http
 The R18 is an ARM Quad core board using ARM 7 architecture. 
 To setup an environment to cross compile applications follow steps.
 
-###Step 1 - Download Cross Compiler Tool Chain
+### Step 1 - Download Cross Compiler Tool Chain
 Use the [Linaro](https://www.linaro.org/) web portal with compiled binaries to get the cross compiler tool chain. The binary used is from [here](https://releases.linaro.org/components/toolchain/binaries/6.2-2016.11/arm-linux-gnueabi/) and the downloaded file has been copied and frozen in our [repo](https://github.com/SamsungResearchUK-IoT-Meetup/r18-tf-lite/tree/master/software-images/linaro).
 File name:
 `bash
