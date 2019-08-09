@@ -21,11 +21,11 @@ This WiKi is to help document and explain setup and testing of [TensorFlow](http
 
 
 ## Binaries Used For Cross Compiling
-The R18 is an ARM Quad core board using ARM 7 architecture. 
+The Samsung Board is an ARM Quad core board using ARM 7 architecture. 
 To setup an environment to cross compile applications follow steps.
 
 ### Step 1 - Download Cross Compiler Tool Chain
-Use the [Linaro](https://www.linaro.org/) web portal with compiled binaries to get the cross compiler tool chain. The binary used is from [here](https://releases.linaro.org/components/toolchain/binaries/6.2-2016.11/arm-linux-gnueabi/) and the downloaded file has been copied and frozen in our [repo](https://github.com/SamsungResearchUK-IoT-Meetup/r18-tf-lite/tree/master/software-images/linaro).
+Use the [Linaro](https://www.linaro.org/) web portal with compiled binaries to get the cross compiler tool chain. The binary used is from [here](https://releases.linaro.org/components/toolchain/binaries/6.2-2016.11/arm-linux-gnueabi/) and the downloaded file has been copied and frozen in our [repo](https://github.com/SamsungResearchUK-IoT-Meetup/samsung-tf-lite/tree/master/software-images/linaro).
 File name:
 ```
 $ mkdir /opt/toolchains/
@@ -96,7 +96,7 @@ Build the binaries for your downloaded application and dependancies
 ```
 
 ### Step 8 - Install
-At the time of writing this does not work properly on the R18 board since no SCP, SDB or ADB works on the R18 board. However this is the steps, once it does work.
+At the time of writing this does not work properly on the Samsung board since no SCP, SDB or ADB works on the Samsung board. However this is the steps, once it does work.
 
 ```
 # scp tensorflow/contrib/lite/tools/make/gen/linux_x86_64/bin/benchmark_model root@ben_tv:/root/
