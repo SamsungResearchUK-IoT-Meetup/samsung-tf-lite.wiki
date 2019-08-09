@@ -27,18 +27,18 @@ To setup an environment to cross compile applications follow steps.
 ### Step 1 - Download Cross Compiler Tool Chain
 Use the [Linaro](https://www.linaro.org/) web portal with compiled binaries to get the cross compiler tool chain. The binary used is from [here](https://releases.linaro.org/components/toolchain/binaries/6.2-2016.11/arm-linux-gnueabi/) and the downloaded file has been copied and frozen in our [repo](https://github.com/SamsungResearchUK-IoT-Meetup/r18-tf-lite/tree/master/software-images/linaro).
 File name:
-`bash
-/> mkdir /opt/toolchains/
-/> wget https://releases.linaro.org/components/toolchain/binaries/6.2-2016.11/arm-linux-gnueabi/gcc-linaro-6.2.1-2016.11-x86_64_arm-linux-gnueabi.tar.xz
-`
+```
+$ mkdir /opt/toolchains/
+$ wget https://releases.linaro.org/components/toolchain/binaries/6.2-2016.11/arm-linux-gnueabi/gcc-linaro-6.2.1-2016.11-x86_64_arm-linux-gnueabi.tar.xz
+```
 
 ### Step 2 - Install the linaro cross compiler
 Unpack the downloaded file:
 
-`bash
-/> cd /opt/toolchains
-/> tar -xvf gcc-linaro-6.2.1-2016.11-x86_64_arm-linux-gnueabi.tar.xz
-`
+```
+$ pushd /opt/toolchains
+$ tar -xvf gcc-linaro-6.2.1-2016.11-x86_64_arm-linux-gnueabi.tar.xz
+```
 
 (Optional) install linaro sysroot – The Makefile currently expects it but we could just use the toolchain
 https://releases.linaro.org/components/toolchain/binaries/6.2-2016.11/arm-linux-gnueabi/sysroot-glibc-linaro-2.23-2016.11-arm-linux-gnueabi.tar.xz
@@ -48,46 +48,47 @@ tar -xvf sysroot-glibc-linaro-2.23-2016.11-arm-linux-gnueabi.tar.xz
 ### Step 3 - Download tensorflow
 This stable version of tensor flow seems to work. Get this version and place in your working directory:
 
-`bash
-/> cd ~/work 
-/> wget https://github.com/tensorflow/tensorflow/archive/v1.12.0.tar.gz
-`
+```
+$ pushd ~/work 
+$ wget https://github.com/tensorflow/tensorflow/archive/v1.12.0.tar.gz
+```
 
-The latest code here builds but I saw a segfault during testing
-git clone https://github.com/tensorflow/tensorflow.git
+v1.12.0 builds but I saw a segfault during testing
+`git clone https://github.com/tensorflow/tensorflow.git`
 
 ### Step 4 - Download TFLite dependencies
 The dependencies are needed to compile the package on your work machine.
 Run this shell script from your tensorflow lite directory
 
-`bash
-/> ./tensorflow-1.12.0/tensorflow/contrib/lite/tools/make/download_dependencies.sh
-`
+```
+$ ./tensorflow-1.12.0/tensorflow/contrib/lite/tools/make/download_dependencies.sh
+```
 
 ### Step 5 - Copy the attached zlib into the sysroot
 
-`bash
-/> mkdir /tmp/cross_compile_libs/
-/> pushd /tmp/cross_compile_libs/
-/> unrpm zlib-1.2.11-5.2.armv7l.rpm
-/> cp /tmp/cross_compile_libs/lib/libz.so.1* /opt/toolchains/sysroot-glibc-linaro-2.23-2016.11-arm-linux-gnueabi/lib/
-/> popd
-/> pushd /opt/toolchains/sysroot-glibc-linaro-2.23-2016.11-arm-linux-gnueabi/lib/
-/> ln -s libz.so.1 libz.so
-/> popd
-`
+```
+$ mkdir /tmp/cross_compile_libs/
+$ pushd /tmp/cross_compile_libs/
+$ unrpm zlib-1.2.11-5.2.armv7l.rpm
+$ cp /tmp/cross_compile_libs/lib/libz.so.1* /opt/toolchains/sysroot-glibc-linaro-2.23-2016.11-arm-linux-gnueabi/lib/
+$ popd
+$ pushd /opt/toolchains/sysroot-glibc-linaro-2.23-2016.11-arm-linux-gnueabi/lib/
+$ ln -s libz.so.1 libz.so
+$ popd
+```
 
 ### Step 6 - Apply the patch for Tizen build
 This sets the correct toolchain paths and sets compilation flags
-`bash
-/> git am 0001_enable_tizen_build.patch
-`
+```
+$ git am 0001_enable_tizen_build.patch
+```
+[SI: no `git` needed here, just 'patch' will do.]
 
 ### Step 7 - Build
 Build the binaries for your downloaded application and dependancies
 
 `bash
-/> PATH=$PATH:/opt/toolchains/gcc-linaro-6.2.1-2016.11-x86_64_arm-linux-gnueabi/bin/ BUILD_TIZEN=1 make -j -f tensorflow/lite/tools/make/Makefile
+# PATH=$PATH:/opt/toolchains/gcc-linaro-6.2.1-2016.11-x86_64_arm-linux-gnueabi/bin/ BUILD_TIZEN=1 make -j -f tensorflow/lite/tools/make/Makefile
 `
 
 ### Step 8 - Install
