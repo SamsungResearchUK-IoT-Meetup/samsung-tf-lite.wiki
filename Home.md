@@ -82,35 +82,42 @@ This sets the correct toolchain paths and sets compilation flags
 ```
 $ git am 0001_enable_tizen_build.patch
 ```
-[SI: no `git` needed here, just 'patch' will do.]
+[SI: no `git` needed here, just `patch` will do.]
 
 ### Step 7 - Build
 Build the binaries for your downloaded application and dependancies
 
-`bash
+```
 # PATH=$PATH:/opt/toolchains/gcc-linaro-6.2.1-2016.11-x86_64_arm-linux-gnueabi/bin/ BUILD_TIZEN=1 make -j -f tensorflow/lite/tools/make/Makefile
-`
+```
 
 ### Step 8 - Install
 At the time of writing this does not work properly on the R18 board since no SCP, SDB or ADB works on the R18 board. However this is the steps, once it does work.
 
-`bash
-/> scp tensorflow/contrib/lite/tools/make/gen/linux_x86_64/bin/benchmark_model root@ben_tv:/root/
-`
+```
+# scp tensorflow/contrib/lite/tools/make/gen/linux_x86_64/bin/benchmark_model root@ben_tv:/root/
+```
 
 OR (if ssh not available)
 
-`bash
-/> sdb push tensorflow/contrib/lite/tools/make/gen/linux_x86_64/bin/benchmark_model /root/
-`
+``` 
+# sdb push tensorflow/contrib/lite/tools/make/gen/linux_x86_64/bin/benchmark_model /root/
+```
 
 ### Step 9 - Test
 
-`bash
-/> ssh <target>
+```
+# ssh <target>
+```
+
 OR
-/> sdb shell
-/> ./benchmark_model --graph=mobilenet_v1_1.0_224.tflite --num_threads=4
-`
+```
+# sdb shell
+```
+
+Then, 
+```
+# ./benchmark_model --graph=mobilenet_v1_1.0_224.tflite --num_threads=4
+```
 
 
