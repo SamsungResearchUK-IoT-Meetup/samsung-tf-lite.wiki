@@ -83,7 +83,7 @@ This sets the correct toolchain paths and sets compilation flags
 /> git am 0001_enable_tizen_build.patch
 `
 
-# Step 7 - Build
+### Step 7 - Build
 Build the binaries for your downloaded application and dependancies
 
 `bash
@@ -103,7 +103,7 @@ OR (if ssh not available)
 /> sdb push tensorflow/contrib/lite/tools/make/gen/linux_x86_64/bin/benchmark_model /root/
 `
 
-# Step 9 - Test
+### Step 9 - Test
 
 `bash
 /> ssh <target>
