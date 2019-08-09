@@ -1,4 +1,4 @@
-# Welcome to the r18-tf-lite wiki!
+# Welcome to the samsung-tf-lite-board wiki!
 
 ![IoT Main Image](https://github.com/SRUK-IoT-Meetup/assets/blob/master/images/iot-main.png)
 
@@ -6,17 +6,17 @@ This WiKi is to help document and explain setup and testing of [TensorFlow](http
 
 ## Basic Steps That Are Explained
 * Connecting to the R18
-* Setup f WiFi on the R18
+* Setup f WiFi on the Samsung Board
 * Binaries used for cross compiling
 * How to cross compile
-* Setup of SSH on the R18
-* Copying files to the R18
-* Cross compiling TensorFlow Lite for the R18
-* Playing audio files on the R18
+* Setup of SSH on the Samsung Board
+* Copying files to the Samsung Board
+* Cross compiling TensorFlow Lite for the Samsung Board
+* Playing audio files on the Samsung Board
 
 
 
-## Connecting To The R18 Board
+## Connecting To The Samsung Board Board
 
 
 
