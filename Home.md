@@ -41,10 +41,13 @@ $ pushd /opt/toolchains
 $ tar -xvf gcc-linaro-6.2.1-2016.11-x86_64_arm-linux-gnueabi.tar.xz
 ```
 
-(Optional) install linaro sysroot – The Makefile currently expects it but we could just use the toolchain
-https://releases.linaro.org/components/toolchain/binaries/6.2-2016.11/arm-linux-gnueabi/sysroot-glibc-linaro-2.23-2016.11-arm-linux-gnueabi.tar.xz
-tar -xvf sysroot-glibc-linaro-2.23-2016.11-arm-linux-gnueabi.tar.xz
+(Optional) Install linaro sysroot – The Makefile currently expects it but we could just use the above toolchain https://releases.linaro.org/components/toolchain/binaries/6.2-2016.11/arm-linux-gnueabi/sysroot-glibc-linaro-2.23-2016.11-arm-linux-gnueabi.tar.xz
+[SI: what does that mean? We either need the sysroot or not?] 
 
+```
+wget https://releases.linaro.org/components/toolchain/binaries/6.2-2016.11/arm-linux-gnueabi/sysroot-glibc-linaro-2.23-2016.11-arm-linux-gnueabi.tar.xz
+tar -xvf sysroot-glibc-linaro-2.23-2016.11-arm-linux-gnueabi.tar.xz
+```
 
 ### Step 3 - Download tensorflow
 This stable version of tensor flow seems to work. Get this version and place in your working directory:
