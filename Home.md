@@ -126,11 +126,11 @@ This sets the correct toolchain paths and compilation flags:
 ```
 $ git am 0001_enable_tizen_build.patch
 ```
-[SI: no `git` needed here, just `patch` will do? Also, the patch seems against some git version?]
+[SI: this doesn't work right now: https://github.com/SamsungResearchUK-IoT-Meetup/samsung-tf-lite/issues/7]
 
 ### Step 7 - Build
 
-Build the binaries for your downloaded application and dependancies
+Build the binaries for your downloaded application and dependencies
 
 ```
 $ PATH=$PATH:$XCOMPILE/gcc-linaro-6.2.1-2016.11-x86_64_arm-linux-gnueabi/bin/ BUILD_TIZEN=1 make -j -f tensorflow/lite/tools/make/Makefile
