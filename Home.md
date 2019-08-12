@@ -164,7 +164,7 @@ is sub optimal.
 
 ```
 rz
-sz ... helloworld-arm
+sz ... benchmark_model
 ```
 )
 
@@ -175,7 +175,7 @@ sz ... helloworld-arm
 mv the binary over to /home/{developer,owner}
 
 ```
-$ mv `benchmark_model` /home/owner
+$ mv benchmark_model /home/owner
 $ cd /home/owner
 $ ./benchmark_model --graph=mobilenet_v1_1.0_224.tflite --num_threads=4 
 ```
