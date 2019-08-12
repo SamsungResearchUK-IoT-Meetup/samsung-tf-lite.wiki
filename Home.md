@@ -2,7 +2,7 @@
 
 ![IoT Main Image](https://github.com/SRUK-IoT-Meetup/assets/blob/master/images/iot-main.png)
 
-This WiKi is to help document and explain setup and testing of [TensorFlow](https://www.tensorflow.org/lite) Lite on the Samsung Board. It holds info on how to setup, use, test, control and build software components related to the Samsung board and TensorFlow Lite.
+This WiKi is to help document and explain setup and testing of [TensorFlow Lite](https://www.tensorflow.org/lite) on the Samsung Board. It holds info on how to setup, use, test, control and build software components related to the Samsung Board and TensorFlow Lite.
 
 ## Basic Steps That Are Explained
 * Connecting to the Samsung Board
@@ -18,110 +18,168 @@ This WiKi is to help document and explain setup and testing of [TensorFlow](http
 
 ## Connecting To The Samsung Board Board
 
+The Board is connected to a Linux Ubuntu 16.04 Host via a serial2usb cable.
 
+From the Host, we `screen` to the Device:
+
+```
+$ screen /dev/ttyUSB0 115200
+```
+
+(`screen` is sub-optimal. We're waiting to fix
+https://github.com/SamsungResearchUK-IoT-Meetup/samsung-tf-lite/issues/6
+or
+https://github.com/SamsungResearchUK-IoT-Meetup/samsung-tf-lite/issues/3
+to get a proper connection to the Device.)
 
 ## Binaries Used For Cross Compiling
-The Samsung Board is an ARM Quad core board using ARM 7 architecture. 
-To setup an environment to cross compile applications follow steps.
 
-### Step 1 - Download Cross Compiler Tool Chain
-Use the [Linaro](https://www.linaro.org/) web portal with compiled binaries to get the cross compiler tool chain. The binary used is from [here](https://releases.linaro.org/components/toolchain/binaries/6.2-2016.11/arm-linux-gnueabi/) and the downloaded file has been copied and frozen in our [repo](https://github.com/SamsungResearchUK-IoT-Meetup/samsung-tf-lite/tree/master/software-images/linaro).
-File name:
+The Samsung Board is an ARM quad-core board using ARM 7
+architecture. We're going to develop for it using a cross compiler. 
+
+Pick a directory where you'll work `~/work/board`, for instance. You can install the toolchain in there 
+(or use `/opt` if you have access). Else:
+
 ```
-$ mkdir /opt/toolchains/
+$ mkdir ~/work/board
+$ mkdir ~/work/board/x-compile
+$ export XCOMPILE=~/work/board/x-compile
+```
+
+### Step 1 - Download and install cross compiler tool chain
+
+Look at `/proc/cpuinfo` and `/proc/version` to find out which
+toolchain to download. In our case, `/proc/version` says that Linux
+was built with `Tizen/Linaro GCC 6.2.1 2016.12`, so that's the version we use. 
+
+The toolchain has already been copied and frozen in our
+[repo](https://github.com/SamsungResearchUK-IoT-Meetup/samsung-tf-lite/tree/master/software-images/linaro). You
+can use that, or you can get it from the source:
+
+```
+$ pushd $XCOMPILE
 $ wget https://releases.linaro.org/components/toolchain/binaries/6.2-2016.11/arm-linux-gnueabi/gcc-linaro-6.2.1-2016.11-x86_64_arm-linux-gnueabi.tar.xz
 ```
-[SI: I would change `/opt' as normally I wouldn't have access to it without `sudo`.]
 
-### Step 2 - Install the linaro cross compiler
 Unpack the downloaded file:
 
 ```
-$ pushd /opt/toolchains
-$ tar -xvf gcc-linaro-6.2.1-2016.11-x86_64_arm-linux-gnueabi.tar.xz
+$ tar xvf gcc-linaro-6.2.1-2016.11-x86_64_arm-linux-gnueabi.tar.xz
 ```
 
-(Optional) Install linaro sysroot – The Makefile currently expects it but we could just use the above toolchain https://releases.linaro.org/components/toolchain/binaries/6.2-2016.11/arm-linux-gnueabi/sysroot-glibc-linaro-2.23-2016.11-arm-linux-gnueabi.tar.xz
-[SI: what does that mean? We either need the sysroot or not?] 
+### Step 2 - Download and install sysroot
+
+[SI: "The Makefile currently expects it but we could just use the above toolchain"???] 
 
 ```
-wget https://releases.linaro.org/components/toolchain/binaries/6.2-2016.11/arm-linux-gnueabi/sysroot-glibc-linaro-2.23-2016.11-arm-linux-gnueabi.tar.xz
-tar -xvf sysroot-glibc-linaro-2.23-2016.11-arm-linux-gnueabi.tar.xz
+$ wget https://releases.linaro.org/components/toolchain/binaries/6.2-2016.11/arm-linux-gnueabi/sysroot-glibc-linaro-2.23-2016.11-arm-linux-gnueabi.tar.xz
+$ tar xvf sysroot-glibc-linaro-2.23-2016.11-arm-linux-gnueabi.tar.xz
 ```
 
-### Step 3 - Download tensorflow
-This stable version of tensor flow seems to work. Get this version and place in your working directory:
+Delete the tarballs if you don't need them anymore, and come back to your work directory:
+```
+$ rm *.tar.xz
+$ popd
+```
+
+### Step 3 - Download TensorFlow 
+
+We download `v1.12.0`.
+[NH: v1.12.0 builds but I saw a segfault during testing the repo head.] 
 
 ```
-$ pushd ~/work 
 $ wget https://github.com/tensorflow/tensorflow/archive/v1.12.0.tar.gz
-```
-
-v1.12.0 builds but I saw a segfault during testing
-`git clone https://github.com/tensorflow/tensorflow.git`
-
-### Step 4 - Download TFLite dependencies
-The dependencies are needed to compile the package on your work machine.
-Run this shell script from your tensorflow lite directory
-
-```
+$ tar xf v1.12.0.tar.gz
 $ ./tensorflow-1.12.0/tensorflow/contrib/lite/tools/make/download_dependencies.sh
 ```
 
-### Step 5 - Copy the attached zlib into the sysroot
+There are quite a few dependencies but mostly just maths libraries I think.
+
+### Step 4 - Get zlib 
+
+Get an ARM v7 version of `zlib` and put it in the sysroot.
+
+There's a version frozen in the repo:
 
 ```
-$ mkdir /tmp/cross_compile_libs/
-$ pushd /tmp/cross_compile_libs/
+$ pushd ~/work/samsung-tf-lite/software-images/tizen
 $ unrpm zlib-1.2.11-5.2.armv7l.rpm
-$ cp /tmp/cross_compile_libs/lib/libz.so.1* /opt/toolchains/sysroot-glibc-linaro-2.23-2016.11-arm-linux-gnueabi/lib/
-$ popd
-$ pushd /opt/toolchains/sysroot-glibc-linaro-2.23-2016.11-arm-linux-gnueabi/lib/
+$ cp lib/libz.so.1* $XCOMPILE/sysroot-glibc-linaro-2.23-2016.11-arm-linux-gnueabi/lib/
+$ pushd $XCOMPILE/sysroot-glibc-linaro-2.23-2016.11-arm-linux-gnueabi/lib/
 $ ln -s libz.so.1 libz.so
 $ popd
 ```
 
+Or you can build your own: 
+```
+pushd $XCOMPILE
+wget https://www.zlib.net/zlib-1.2.11.tar.gz
+tar xvf zlib-1.2.11.tar.gz
+rm zlib-1.2.11.tar.gz 
+pushd zlib-1.2.11/
+CC=$XCOMPILE/gcc-linaro-6.2.1-2016.11-x86_64_arm-linux-gnueabi/bin/arm-linux-gnueabi-gcc ./configure --prefix=$XCOMPILE/sysroot-glibc-linaro-2.23-2016.11-arm-linux-gnueabi/ 
+make
+make install
+```
+And `make uninstall` to undo this install. 
+
+
 ### Step 6 - Apply the patch for Tizen build
-This sets the correct toolchain paths and sets compilation flags
+
+This sets the correct toolchain paths and compilation flags: 
+
 ```
 $ git am 0001_enable_tizen_build.patch
 ```
-[SI: no `git` needed here, just `patch` will do.]
+[SI: no `git` needed here, just `patch` will do? Also, the patch seems against some git version?]
 
 ### Step 7 - Build
+
 Build the binaries for your downloaded application and dependancies
 
 ```
-# PATH=$PATH:/opt/toolchains/gcc-linaro-6.2.1-2016.11-x86_64_arm-linux-gnueabi/bin/ BUILD_TIZEN=1 make -j -f tensorflow/lite/tools/make/Makefile
+$ PATH=$PATH:$XCOMPILE/gcc-linaro-6.2.1-2016.11-x86_64_arm-linux-gnueabi/bin/ BUILD_TIZEN=1 make -j -f tensorflow/lite/tools/make/Makefile
 ```
+
+This should leave `benchmark_model` in `tensorflow-1.12.0/tensorflow/contrib/lite/tools/make/gen/linux_x86_64/bin/`. [SI: should be `gen\armv7`?]
+
 
 ### Step 8 - Install
-At the time of writing this does not work properly on the Samsung board since no SCP, SDB or ADB works on the Samsung board. However this is the steps, once it does work.
+
+At the time of writing this does not work properly on the Samsung board since no `scp` or `sdb` dosen't seem to work on the Device. However this is the steps, once it does work.
 
 ```
-# scp tensorflow/contrib/lite/tools/make/gen/linux_x86_64/bin/benchmark_model root@ben_tv:/root/
+$ scp tensorflow/contrib/lite/tools/make/gen/linux_x86_64/bin/benchmark_model root@ben_tv:/root/
 ```
 
 OR (if ssh not available)
 
 ``` 
-# sdb push tensorflow/contrib/lite/tools/make/gen/linux_x86_64/bin/benchmark_model /root/
+$ sdb push tensorflow/contrib/lite/tools/make/gen/linux_x86_64/bin/benchmark_model /root/
 ```
+
+Our current work-around is to use `xmodem` to copy over the
+binary. (`screen` makes it convenient, but moving a stuff over serial
+is sub optimal.
+
+```
+rz
+sz ... helloworld-arm
+```
+)
+
+
 
 ### Step 9 - Test
 
+mv the binary over to /home/{developer,owner}
+
 ```
-# ssh <target>
+$ mv `benchmark_model` /home/owner
+$ cd /home/owner
+$ ./benchmark_model --graph=mobilenet_v1_1.0_224.tflite --num_threads=4 
 ```
 
-OR
-```
-# sdb shell
-```
+It doesn't run in /tmp. Even if I `chsmack -a "_"` it. 
 
-Then, 
-```
-# ./benchmark_model --graph=mobilenet_v1_1.0_224.tflite --num_threads=4
-```
-
-
+[We should be able to use `sdb shell` when we fix https://github.com/SamsungResearchUK-IoT-Meetup/samsung-tf-lite/issues/6)
