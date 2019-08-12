@@ -59,11 +59,6 @@ can use that, or you can get it from the source:
 ```
 $ pushd $XCOMPILE
 $ wget https://releases.linaro.org/components/toolchain/binaries/6.2-2016.11/arm-linux-gnueabi/gcc-linaro-6.2.1-2016.11-x86_64_arm-linux-gnueabi.tar.xz
-```
-
-Unpack the downloaded file:
-
-```
 $ tar xvf gcc-linaro-6.2.1-2016.11-x86_64_arm-linux-gnueabi.tar.xz
 ```
 
