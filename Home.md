@@ -4,15 +4,13 @@
 
 This WiKi is to help document and explain setup and testing of [TensorFlow Lite](https://www.tensorflow.org/lite) on the Samsung Board. It holds info on how to setup, use, test, control and build software components related to the Samsung Board and TensorFlow Lite.
 
-## Basic Steps That Are Explained
+The wiki describes the basic steps to: 
 * Connecting to the Samsung Board
-* Setup f WiFi on the Samsung Board
-* Binaries used for cross compiling
-* How to cross compile
+* Setup WiFi on the Samsung Board
 * Setup of SSH on the Samsung Board
 * Copying files to the Samsung Board
-* Cross compiling TensorFlow Lite for the Samsung Board
-* Playing audio files on the Samsung Board
+* Cross compile TensorFlow Lite and other binaries for for the Samsung Board
+* Recording and playing audio files on the Samsung Board
 
 
 
@@ -32,13 +30,21 @@ or
 https://github.com/SamsungResearchUK-IoT-Meetup/samsung-tf-lite/issues/3
 to get a proper connection to the Device.)
 
-## Binaries Used For Cross Compiling
+## Cross Compile TensorFlow Lite for the Board 
 
 The Samsung Board is an ARM quad-core board using ARM 7
-architecture. We're going to develop for it using a cross compiler. 
+architecture. We'll cross compile TF Lite to it. 
 
-Pick a directory where you'll work `~/work/board`, for instance. You can install the toolchain in there 
-(or use `/opt` if you have access). Else:
+Pick a directory where you'll work: `~/work/board`, for instance. We'll set up the following directory
+structure in there:
+```
+~/work/board/samsung-tf-lite    # this repo
+~/work/board/tensorflow-1.12.0  # TFLite source
+~/work/board/x-compile          # cross-compiler and sysroot
+```	    
+
+You can also install the binaries like the cross compiler in `/opt`, if you have access.
+Tho' the rest of this wiki will assume the above directory structure.
 
 ```
 $ mkdir ~/work/board
@@ -103,43 +109,52 @@ $ cp lib/libz.so.1* $XCOMPILE/sysroot-glibc-linaro-2.23-2016.11-arm-linux-gnueab
 $ pushd $XCOMPILE/sysroot-glibc-linaro-2.23-2016.11-arm-linux-gnueabi/lib/
 $ ln -s libz.so.1 libz.so
 $ popd
+$ popd
 ```
 
 Or you can build your own: 
 ```
-pushd $XCOMPILE
-wget https://www.zlib.net/zlib-1.2.11.tar.gz
-tar xvf zlib-1.2.11.tar.gz
-rm zlib-1.2.11.tar.gz 
-pushd zlib-1.2.11/
-CC=$XCOMPILE/gcc-linaro-6.2.1-2016.11-x86_64_arm-linux-gnueabi/bin/arm-linux-gnueabi-gcc ./configure --prefix=$XCOMPILE/sysroot-glibc-linaro-2.23-2016.11-arm-linux-gnueabi/ 
-make
-make install
+$ pushd $XCOMPILE
+$ wget https://www.zlib.net/zlib-1.2.11.tar.gz
+$ tar xvf zlib-1.2.11.tar.gz
+$ rm zlib-1.2.11.tar.gz 
+$ pushd zlib-1.2.11/
+$ CC=$XCOMPILE/gcc-linaro-6.2.1-2016.11-x86_64_arm-linux-gnueabi/bin/arm-linux-gnueabi-gcc ./configure --prefix=$XCOMPILE/sysroot-glibc-linaro-2.23-2016.11-arm-linux-gnueabi/ 
+$ make
+$ make install
+$ popd
 ```
 And `make uninstall` to undo this install. 
 
 
-### Step 6 - Apply the patch for Tizen build
+### Step 5 - Apply the patch for Tizen build
 
-This sets the correct toolchain paths and compilation flags: 
+We need to patch the TFLite Makefile to pick up the cross compiler and flags instead. 
 
 ```
-$ git am 0001_enable_tizen_build.patch
+$ pushd tensorflow-1.12.0/tensorflow/contrib/lite/tools/make
+$ cp ~/work/board/samsung-tf-lite/software-images/tizen/Makefile.patch .
+$ patch -b -p1 Makefile Makefile.patch
 ```
-[SI: this doesn't work right now: https://github.com/SamsungResearchUK-IoT-Meetup/samsung-tf-lite/issues/7]
 
-### Step 7 - Build
+
+
+### Step 6 - Build
 
 Build the binaries for your downloaded application and dependencies
 
 ```
-$ PATH=$PATH:$XCOMPILE/gcc-linaro-6.2.1-2016.11-x86_64_arm-linux-gnueabi/bin/ BUILD_TIZEN=1 make -j -f tensorflow/lite/tools/make/Makefile
+$ 
+$ PATH=$PATH:$XCOMPILE/gcc-linaro-6.2.1-2016.11-x86_64_arm-linux-gnueabi/bin/ \
+TARGET_TOOLCHAIN_SYSROOT=$XCOMPILE/sysroot-glibc-linaro-2.23-2016.11-arm-linux-gnueabi/ \
+BUILD_TIZEN=1 \
+make -j -f tensorflow/contrib/lite/tools/make/Makefile
 ```
 
 This should leave `benchmark_model` in `tensorflow-1.12.0/tensorflow/contrib/lite/tools/make/gen/linux_x86_64/bin/`. [SI: should be `gen\armv7`?]
 
 
-### Step 8 - Install
+### Step 7 - Install
 
 At the time of writing this does not work properly on the Samsung board since no `scp` or `sdb` dosen't seem to work on the Device. However this is the steps, once it does work.
 
@@ -165,7 +180,7 @@ sz ... benchmark_model
 
 
 
-### Step 9 - Test
+### Step 8 - Test
 
 mv the binary over to /home/{developer,owner}
 
