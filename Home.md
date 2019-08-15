@@ -8,7 +8,7 @@ The wiki describes the basic steps to:
 * Connecting to the Samsung Board
 * Setup WiFi on the Samsung Board
 * Setup of SSH on the Samsung Board
-* Copying files to the Samsung Board via [SDB](https://developer.tizen.org/development/tizen-studio/web-tools/running-and-testing-your-app/sdb)
+* [Copying files](https://github.com/SamsungResearchUK-IoT-Meetup/samsung-tf-lite/wiki/Copying-Files-To-The-Board) to the Samsung Board via [SDB](https://developer.tizen.org/development/tizen-studio/web-tools/running-and-testing-your-app/sdb)
 * Cross compile TensorFlow Lite and other binaries for for the Samsung Board
 * Recording and playing audio files on the Samsung Board
 
