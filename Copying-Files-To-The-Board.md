@@ -75,7 +75,7 @@ This shows the running sdb process showing it as a fork-server.
 
 ## Connecting To Your Embedded Machine
 You are now ready to connect to the device using the **connect** command. Output on this device shows what our local setup has. It may be different for you. The connect command can take an IP address and port, or the device connected on your USB bus. In this instance, we are using WiFi.
-To connect your embedded device see the [WiFi Setup]() part of the wiki.
+To connect your embedded device see the [WiFi Setup](https://github.com/SamsungResearchUK-IoT-Meetup/samsung-tf-lite/wiki/Setup-WiFi) part of the wiki.
 
 Connect the device like:
 
