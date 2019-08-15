@@ -75,7 +75,7 @@ This shows the running sdb process showing it as a fork-server.
 
 ## Connecting To Your Embedded Machine
 You are now ready to connect to the device using the **connect** command. Output on this device shows what our local setup has. It may be different for you. The connect command can take an IP address and port, or the device connected on your USB bus. In this instance, we are using WiFi.
-To connect your embedded device see the [WiFi Setup]()part of the wiki.
+To connect your embedded device see the [WiFi Setup]() part of the wiki.
 
 Connect the device like:
 
@@ -88,3 +88,32 @@ Connect the device like:
    192.168.110.142:26101	device    	Floor Air Conditioner
 ```
 
+## Sending And Receiving Files From Your Embedded System
+You can use the *push* and *pull* commands to send and receive files from the embedded system. Assuming that you have a directory called **/home/owner/scratch** on your embedded system. And you want to send hello_world.txt to your embedded system do:
+
+```bash
+   $ ./sdb push hello_world.txt /home/owner/scratch/hello_world.txt
+   WARNING: Your data is to be sent over an unencrypted connection and could be read by others.
+   pushed                hello_world.txt	100%	     68 B	    0KB/s
+   1 file(s) pushed. 0 file(s) skipped.
+   hello_world.txt                  0KB/s (68 bytes in 0.232s)
+```
+To fetch a file you can do:
+
+```bash
+   $ ./sdb pull /home/owner/scratch/remote.txt remote.txt
+   pulled                     remote.txt	100%	     68 B	    0KB/s
+   1 file(s) pulled. 0 file(s) skipped.
+   /home/owner/scratch/remote.txt   0KB/s (68 bytes in 0.309s)
+```
+
+
+## Starting A Shell Over SDB
+Starting a shell is simple. Using the **shell** command you can do:
+
+```bash
+   $ ./sdb shell
+   sh-3.2$  
+   sh-3.2$ pwd
+   /opt/usr/home/owner
+```
