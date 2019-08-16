@@ -1,4 +1,4 @@
-# Welcome to the samsung-tf-lite-board wiki!
+# How to build + run
 
 ![IoT Main Image](https://github.com/SRUK-IoT-Meetup/assets/blob/master/images/iot-main.png)
 
