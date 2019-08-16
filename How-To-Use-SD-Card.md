@@ -1,4 +1,4 @@
-# Hot To Use SD Card
+# How To Use SD Card
 When an SD card is inserted it is auto mounted and appears in /media/SDCardA1
 
 ```bash
