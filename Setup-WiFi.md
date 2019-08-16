@@ -90,7 +90,7 @@ Fail to activate Wi-Fi device [ALREADY_EXISTS]
 Operation failed!
 ```
 
-Next select the **c** option. This allows you to connect to a specific SSIDN and configure the password. This looks something like:
+Next select the **c** option. This allows you to connect to a specific SSIDN ("AP name") and configure the password. This looks something like:
 
 ```bash
    Event received from stdin
