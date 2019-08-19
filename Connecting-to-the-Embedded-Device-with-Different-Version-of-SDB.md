@@ -17,7 +17,7 @@ then you have run a client which is not at the same version as the server. SDB i
 
     Local Machine                  (WiFi or USB)             Embedded Device
 --------------------------                            ---------------------------
-SDB Client ---> SDB Server     -------------------------------------->            SDB Daemon
+SDB Client ---> SDB Server   |  ------------------------------------------------>    |        SDB Daemon
 
 
 The steps to fix this are to replace the SDB Server with a version that is the same as the SDB Client. To do this simply kill the server and start it using the same SDB executable used to issue your connection command.
